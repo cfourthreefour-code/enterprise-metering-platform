@@ -1,0 +1,56 @@
+# Production Environment Configuration
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Validate schema in production - never auto-update
+    show-sql: false  # Disable SQL logging in production
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 50
+        generate_statistics: false
+  
+  sql:
+    init:
+      mode: never  # Never run SQL scripts in production
+
+# Logging for Production
+logging:
+  level:
+    root: WARN
+    com.meteringplatform1.meteringplatform: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
+    org.springframework.transaction: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: /var/log/metering-platform/application.log
+    max-size: 50MB
+    max-history: 90
+
+# Production-specific settings
+metering:
+  platform:
+    debug: false
+
+# Disable Swagger UI in production (optional - can be enabled for internal APIs)
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
